@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lizbeth Tino Arroyo | Desarrolladora de Software Multiplataforma</title>
+  <meta name="description" content="Portafolio y CV Interactivo de Lizbeth Tino Arroyo - Estudiante de T.S.U. en Desarrollo de Software Multiplataforma." />
+  
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE TEMA Y RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #3b82f6;
+      --accent-secondary: #10b981;
+      --accent-tertiary: #8b5cf6;
+      --border-color: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(59, 130, 246, 0.45);
+      --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      --nav-bg: rgba(7, 11, 20, 0.82);
+      --gradient-hero: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+      --code-bg: #0b1120;
+    }
+
+    html.light {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #2563eb;
+      --accent-secondary: #059669;
+      --accent-tertiary: #7c3aed;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --border-glow: rgba(37, 99, 235, 0.35);
+      --shadow-card: 0 20px 35px -15px rgba(15, 23, 42, 0.12);
+      --nav-bg: rgba(241, 245, 249, 0.85);
+      --code-bg: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    code, pre, .mono {
+      font-family: 'Fira Code', monospace;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Barra de progreso superior */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gradient-hero);
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    /* ==========================================================================
+       2. NAVEGACIÓN FLOTANTE GLASSMORPHISM
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--gradient-hero);
+      color: #fff;
+      padding: 0.25rem 0.55rem;
+      border-radius: 8px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-primary);
+      transition: width 0.25s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+      color: var(--accent-primary);
+    }
+
+    .btn-primary-sm {
+      background: var(--accent-primary);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-primary-sm:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION & PARTICLE CANVAS
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    #particles-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.18;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glow-1 {
+      top: -100px;
+      left: -100px;
+      background: #3b82f6;
+    }
+
+    .glow-2 {
+      bottom: -120px;
+      right: -80px;
+      background: #10b981;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4.4vw, 3.55rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .typing-wrapper {
+      font-family: 'Fira Code', monospace;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--accent-primary);
+      font-weight: 500;
+      margin-bottom: 1.35rem;
+      min-height: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.25em;
+      background-color: var(--accent-secondary);
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-hero-primary {
+      background: var(--gradient-hero);
+      color: #fff;
+      padding: 0.85rem 1.65rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.45);
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.6);
+    }
+
+    .btn-hero-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1.55rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .btn-hero-secondary:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      max-width: 520px;
+    }
+
+    .stat-item h4 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .stat-item p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Tarjeta de Código / Terminal IDE en el Hero */
+    .ide-card {
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+      transition: transform 0.4s ease;
+    }
+
+    .ide-card:hover {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    }
+
+    .ide-header {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .ide-filename {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .ide-body {
+      padding: 1.35rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+
+    .code-key { color: #38bdf8; }
+    .code-str { color: #34d399; }
+    .code-num { color: #f472b6; }
+    .code-bool { color: #fbbf24; }
+    .code-comment { color: #64748b; font-style: italic; }
+
+    /* ==========================================================================
+       4. ESTILOS GENERALES DE SECCIÓN
+       ========================================================================== */
+    section {
+      padding: 5.5rem 1.5rem;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      background: rgba(59, 130, 246, 0.12);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Animaciones Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. SOBRE MÍ & PERFIL PROFESIONAL
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: var(--border-glow);
+    }
+
+    .about-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .about-card-title i {
+      color: var(--accent-primary);
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      font-size: 0.96rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .pillar-item {
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .pillar-item h5 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pillar-item p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       6. STACK TECNOLÓGICO INTERACTIVO (FILTROS + 3D TILT + SPOTLIGHT)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.55rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .skill-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.45rem;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(59, 130, 246, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .skill-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-card);
+    }
+
+    .skill-card.hidden {
+      display: none;
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-primary);
+    }
+
+    .skill-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+    }
+
+    .skill-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      min-height: 2.5rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--gradient-hero);
+      width: 0%;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       7. PORTAFOLIO DE PROYECTOS + MODALES DETALLADOS
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-banner {
+      height: 165px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-blue { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+    .banner-emerald { background: linear-gradient(135deg, #064e3b 0%, #10b981 100%); }
+    .banner-purple { background: linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%); }
+    .banner-amber { background: linear-gradient(135deg, #78350f 0%, #f59e0b 100%); }
+
+    .project-banner-icon {
+      position: absolute;
+      right: -12px;
+      bottom: -16px;
+      font-size: 6.5rem;
+      color: rgba(255, 255, 255, 0.14);
+      transform: rotate(-12deg);
+    }
+
+    .project-category-badge {
+      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .project-banner-title {
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .project-tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tech-chip {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.73rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent-primary);
+      font-weight: 500;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-project-details {
+      flex: 1;
+      background: var(--accent-primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.25s ease;
+    }
+
+    .btn-project-details:hover {
+      background: #2563eb;
+    }
+
+    .btn-project-repo {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-project-repo:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       8. FORMACIÓN ACADÉMICA Y TIMELINE
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 850px;
+      margin: 0 auto;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 0.35rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .timeline-date {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-secondary);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      display: inline-block;
+    }
+
+    .timeline-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. CONTACTO INTERACTIVO
+       ========================================================================== */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      transition: border-color 0.25s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .contact-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .contact-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .contact-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: none;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #fff;
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       10. MODAL DE DETALLE DE PROYECTO & TOAST NOTIFICATION
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      max-width: 650px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: rgba(148, 163, 184, 0.15);
+      border: none;
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-close:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .modal-section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+      margin: 1.25rem 0 0.5rem;
+      font-weight: 700;
+    }
+
+    .modal-list {
+      list-style: disc;
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .modal-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--accent-secondary);
+      color: #fff;
+      padding: 0.85rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-container,
+      .about-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .ide-card {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        gap: 1.1rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       12. MODO IMPRESIÓN / EXPORTACIÓN A PDF CV EJECUTIVO
+       ========================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+
+      header, #particles-canvas, .hero-glow, .hero-cta-group, .filter-bar,
+      .project-actions, .contact-form, .copy-btn, footer, #scroll-progress, .ide-card {
+        display: none !important;
+      }
+
+      section {
+        padding: 1.2rem 0 !important;
+      }
+
+      .hero-section {
+        min-height: auto !important;
+        padding: 0 0 1rem 0 !important;
+        border-bottom: 2px solid #0f172a;
+      }
+
+      .hero-container {
+        display: block !important;
+      }
+
+      .gradient-text {
+        -webkit-text-fill-color: #0f172a !important;
+        color: #0f172a !important;
+      }
+
+      .glass-panel, .skill-card, .project-card, .timeline-card, .contact-item {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.65rem !important;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Progreso de Lectura -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navegación Principal -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand-logo">
+        <span class="brand-badge">&lt;LTA/&gt;</span>
+        <span>Lizbeth Tino</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#sobre-mi">Perfil</a>
+        <a href="#habilidades">Stack Tech</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#formacion">Formación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Cambiar Tema Oscuro/Claro" aria-label="Cambiar Tema">
+          <i class="fa-solid fa-sun" id="theme-icon"></i>
+        </button>
+        <button class="btn-primary-sm" onclick="window.print()" title="Imprimir o Guardar CV en PDF">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>Exportar CV</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SECCIÓN HERO
+       ======================================================================== -->
+  <section id="inicio" class="hero-section">
+    <canvas id="particles-canvas"></canvas>
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Disponible para Estadías Profesionales & Proyectos</span>
+        </div>
+
+        <h1 class="hero-title">
+          Hola, soy <br>
+          <span class="gradient-text">Lizbeth Tino Arroyo</span>
+        </h1>
+
+        <div class="typing-wrapper">
+          <span>&gt;</span>
+          <span id="typing-text"></span>
+          <span class="cursor-blink"></span>
+        </div>
+
+        <p class="hero-description">
+          Estudiante de <strong>T.S.U. en Desarrollo de Software Multiplataforma</strong> enfocada en crear aplicaciones web, móviles y de escritorio funcionales, con bases de datos relacionales bien estructuradas e interfaces limpias y accesibles.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#proyectos" class="btn-hero-primary">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Explorar Proyectos</span>
+          </a>
+          <a href="#contacto" class="btn-hero-secondary">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Contactar</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>12+</h4>
+            <p>Tecnologías & Lenguajes</p>
+          </div>
+          <div class="stat-item">
+            <h4>3NF</h4>
+            <p>Diseño & Normalización SQL</p>
+          </div>
+          <div class="stat-item">
+            <h4>Full-Stack</h4>
+            <p>Web, Móvil & Escritorio</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta IDE Interactiva -->
+      <div class="ide-card">
+        <div class="ide-header">
+          <div class="window-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="ide-filename">lizbeth_profile.json</span>
+          <i class="fa-solid fa-code" style="color: #64748b; font-size: 0.85rem;"></i>
+        </div>
+        <div class="ide-body">
+<pre><code>{
+  <span class="code-key">"nombre"</span>: <span class="code-str">"Lizbeth Tino Arroyo"</span>,
+  <span class="code-key">"carrera"</span>: <span class="code-str">"T.S.U. Desarrollo de Software Multiplataforma"</span>,
+  <span class="code-key">"enfoque"</span>: [
+    <span class="code-str">"Desarrollo Web (HTML / CSS / JS / PHP)"</span>,
+    <span class="code-str">"Aplicaciones Móviles & Escritorio"</span>,
+    <span class="code-str">"Lógica Backend con Java & Python"</span>,
+    <span class="code-str">"Bases de Datos MySQL en XAMPP"</span>
+  ],
+  <span class="code-key">"arquitectura"</span>: [<span class="code-str">"MVC"</span>, <span class="code-str">"UML"</span>, <span class="code-str">"3FN"</span>],
+  <span class="code-key">"entorno"</span>: <span class="code-str">"XAMPP / Git / VS Code / Figma"</span>,
+  <span class="code-key">"listoParaColaborar"</span>: <span class="code-bool">true</span>
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN PERFIL / SOBRE MÍ
+       ======================================================================== -->
+  <section id="sobre-mi">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// Perfil Profesional</span>
+        <h2 class="section-title">Desarrollo de Software Multiplataforma</h2>
+        <p class="section-subtitle">
+          Transformo requerimientos reales en aplicaciones intuitivas, rápidas y respaldadas por bases de datos confiables.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-panel reveal">
+          <h3 class="about-card-title">
+            <i class="fa-solid fa-terminal"></i>
+            <span>¿Quién soy y cómo trabajo?</span>
+          </h3>
+          <p class="about-text">
+            Soy estudiante de <strong>T.S.U. en Desarrollo de Software Multiplataforma</strong>. Me gusta participar tanto en el diseño visual y la experiencia de usuario como en la programación lógica y el almacenamiento de información.
+          </p>
+          <p class="about-text">
+            He trabajado con <strong>HTML, CSS, JavaScript, PHP, Java y Python</strong>, integrando servidores locales como <strong>XAMPP</strong> y motores como <strong>MySQL</strong> para sistemas comunitarios, de gestión y plataformas web interactivas.
+          </p>
+        </div>
+
+        <div class="glass-panel reveal">
+          <h3 class="about-card-title">
+            <i class="fa-solid fa-cubes"></i>
+            <span>Pilares Técnicos</span>
+          </h3>
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <h5><i class="fa-solid fa-database" style="color: var(--accent-primary);"></i> Datos & SQL</h5>
+              <p>Modelado Entidad-Relación, normalización 3FN, consultas SQL y respaldos en MySQL.</p>
+            </div>
+            <div class="pillar-item">
+              <h5><i class="fa-solid fa-globe" style="color: var(--accent-secondary);"></i> Web Dinámica</h5>
+              <p>Interfaces responsivas, validaciones con JavaScript y backend estructurado con PHP y Python.</p>
+            </div>
+            <div class="pillar-item">
+              <h5><i class="fa-solid fa-laptop-code" style="color: var(--accent-tertiary);"></i> POO & Escritorio</h5>
+              <p>Desarrollo modular en Java y Python aplicando buenas prácticas y arquitectura organizada.</p>
+            </div>
+            <div class="pillar-item">
+              <h5><i class="fa-solid fa-pen-ruler" style="color: #f59e0b;"></i> UI/UX & UML</h5>
+              <p>Diseño de prototipos en Figma, flujos de usuario y documentación técnica clara.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN STACK TECNOLÓGICO
+       ======================================================================== -->
+  <section id="habilidades">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// Stack Tecnológico</span>
+        <h2 class="section-title">Lenguajes, Frameworks & Herramientas</h2>
+        <p class="section-subtitle">
+          Filtra por especialidad para revisar las herramientas que utilizo en mis proyectos.
+        </p>
+      </div>
+
+      <!-- Botones de Filtro -->
+      <div class="filter-bar reveal" id="skill-filters">
+        <button class="filter-btn active" data-filter="all">Todas (12)</button>
+        <button class="filter-btn" data-filter="frontend">Frontend & UI</button>
+        <button class="filter-btn" data-filter="backend">Backend</button>
+        <button class="filter-btn" data-filter="mobile">Móvil & Escritorio</button>
+        <button class="filter-btn" data-filter="database">Bases de Datos & DevOps</button>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <!-- HTML5 -->
+        <div class="skill-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #f97316; background: rgba(249,115,22,0.12);"><i class="fa-brands fa-html5"></i></div>
+            <span class="skill-tag">Frontend</span>
+          </div>
+          <h4 class="skill-name">HTML5</h4>
+          <p class="skill-desc">Estructura semántica, formularios interactivos y bases sólidas para aplicaciones web.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="94%"></div></div>
+        </div>
+
+        <!-- CSS3 -->
+        <div class="skill-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #38bdf8; background: rgba(56,189,248,0.12);"><i class="fa-brands fa-css3-alt"></i></div>
+            <span class="skill-tag">Frontend</span>
+          </div>
+          <h4 class="skill-name">CSS3</h4>
+          <p class="skill-desc">Diseños adaptables, Flexbox, Grid, transiciones y estilos modernos centrados en el usuario.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="skill-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #eab308; background: rgba(234,179,8,0.12);"><i class="fa-brands fa-js"></i></div>
+            <span class="skill-tag">Frontend / Logic</span>
+          </div>
+          <h4 class="skill-name">JavaScript</h4>
+          <p class="skill-desc">Interactividad en tiempo real, manipulación del DOM, filtros dinámicos y validaciones.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="88%"></div></div>
+        </div>
+
+        <!-- PHP -->
+        <div class="skill-card reveal" data-category="backend">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #818cf8; background: rgba(129,140,248,0.12);"><i class="fa-brands fa-php"></i></div>
+            <span class="skill-tag">Backend</span>
+          </div>
+          <h4 class="skill-name">PHP</h4>
+          <p class="skill-desc">Procesamiento del lado del servidor, conexión a bases de datos, sesiones y operaciones CRUD.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="89%"></div></div>
+        </div>
+
+        <!-- Java -->
+        <div class="skill-card reveal" data-category="mobile">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #ef4444; background: rgba(239,68,68,0.12);"><i class="fa-brands fa-java"></i></div>
+            <span class="skill-tag">Escritorio / POO</span>
+          </div>
+          <h4 class="skill-name">Java</h4>
+          <p class="skill-desc">Programación Orientada a Objetos, interfaces gráficas y lógica estructurada para aplicaciones.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="86%"></div></div>
+        </div>
+
+        <!-- Python -->
+        <div class="skill-card reveal" data-category="backend">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #10b981; background: rgba(16,185,129,0.12);"><i class="fa-brands fa-python"></i></div>
+            <span class="skill-tag">Backend / Scripts</span>
+          </div>
+          <h4 class="skill-name">Python</h4>
+          <p class="skill-desc">Desarrollo de scripts, manejo de datos, lógica algorítmica y apoyo en soluciones backend.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="84%"></div></div>
+        </div>
+
+        <!-- Kotlin / Android -->
+        <div class="skill-card reveal" data-category="mobile">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #a855f7; background: rgba(168,85,247,0.12);"><i class="fa-brands fa-android"></i></div>
+            <span class="skill-tag">Móvil</span>
+          </div>
+          <h4 class="skill-name">Kotlin & Android</h4>
+          <p class="skill-desc">Diseño de pantallas móviles, navegación y persistencia de datos en aplicaciones Android.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="82%"></div></div>
+        </div>
+
+        <!-- MySQL -->
+        <div class="skill-card reveal" data-category="database">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #06b6d4; background: rgba(6,182,212,0.12);"><i class="fa-solid fa-database"></i></div>
+            <span class="skill-tag">Base de Datos</span>
+          </div>
+          <h4 class="skill-name">MySQL</h4>
+          <p class="skill-desc">Diseño de tablas relacionales, llaves primarias/foráneas, consultas SQL y normalización.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="92%"></div></div>
+        </div>
+
+        <!-- XAMPP -->
+        <div class="skill-card reveal" data-category="database">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #f97316; background: rgba(249,115,22,0.12);"><i class="fa-solid fa-server"></i></div>
+            <span class="skill-tag">Entorno Servidor</span>
+          </div>
+          <h4 class="skill-name">XAMPP</h4>
+          <p class="skill-desc">Entorno local de pruebas con Apache y MariaDB/MySQL para desarrollo web integral.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="91%"></div></div>
+        </div>
+
+        <!-- SQLite -->
+        <div class="skill-card reveal" data-category="database">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #3b82f6; background: rgba(59,130,246,0.12);"><i class="fa-solid fa-hard-drive"></i></div>
+            <span class="skill-tag">DB Local</span>
+          </div>
+          <h4 class="skill-name">SQLite</h4>
+          <p class="skill-desc">Almacenamiento ligero y confiable para aplicaciones móviles y herramientas locales.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="83%"></div></div>
+        </div>
+
+        <!-- Git & GitHub -->
+        <div class="skill-card reveal" data-category="database">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #f43f5e; background: rgba(244,63,94,0.12);"><i class="fa-brands fa-git-alt"></i></div>
+            <span class="skill-tag">Control Versiones</span>
+          </div>
+          <h4 class="skill-name">Git & GitHub</h4>
+          <p class="skill-desc">Gestión de repositorios, control de cambios, trabajo en equipo y respaldo de código.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="86%"></div></div>
+        </div>
+
+        <!-- Figma & UML -->
+        <div class="skill-card reveal" data-category="frontend">
+          <div class="skill-top">
+            <div class="skill-icon" style="color: #ec4899; background: rgba(236,72,153,0.12);"><i class="fa-brands fa-figma"></i></div>
+            <span class="skill-tag">UI/UX & Modelado</span>
+          </div>
+          <h4 class="skill-name">Figma & UML</h4>
+          <p class="skill-desc">Wireframes, interfaces limpias, diagramas de flujo y modelado de sistemas.</p>
+          <div class="progress-track"><div class="progress-fill" data-width="88%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN PROYECTOS DESTACADOS
+       ======================================================================== -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// Portafolio de Software</span>
+        <h2 class="section-title">Proyectos en los que he Trabajado</h2>
+        <p class="section-subtitle">
+          Haz clic en "Ficha Técnica" para ver detalles de cada proyecto, incluyendo XicoAlert y otros desarrollos.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" id="project-filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="web">Web Full-Stack</button>
+        <button class="filter-btn" data-filter="mobile">Móvil & Alertas</button>
+        <button class="filter-btn" data-filter="desktop">Sistemas & Gestión</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Proyecto 1: XicoAlert -->
+        <article class="project-card reveal" data-category="web mobile">
+          <div class="project-banner banner-blue">
+            <span class="project-category-badge">Alertas & Comunidad</span>
+            <h3 class="project-banner-title">XicoAlert</h3>
+            <i class="fa-solid fa-bell project-banner-icon"></i>
+          </div>
+          <div class="project-body">
+            <p class="project-summary">
+              Plataforma de avisos y reportes comunitarios orientada a difundir alertas locales de forma rápida, organizada y accesible con respaldo en base de datos.
+            </p>
+            <div class="project-tech-list">
+              <span class="tech-chip">HTML5 / CSS3</span>
+              <span class="tech-chip">JavaScript</span>
+              <span class="tech-chip">PHP</span>
+              <span class="tech-chip">MySQL</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-project-details" onclick="openProjectModal('xicoalert')">
+                <i class="fa-solid fa-circle-info"></i> Ficha Técnica
+              </button>
+              <a href="https://github.com" target="_blank" rel="noopener" class="btn-project-repo" title="Ver Código">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: EcoRuta / Gestión de Recolección -->
+        <article class="project-card reveal" data-category="web desktop">
+          <div class="project-banner banner-emerald">
+            <span class="project-category-badge">Gestión & Servicios</span>
+            <h3 class="project-banner-title">EcoRuta — Control de Rutas</h3>
+            <i class="fa-solid fa-route project-banner-icon"></i>
+          </div>
+          <div class="project-body">
+            <p class="project-summary">
+              Sistema web para consultar horarios, sectores y reportes ciudadanos de recolección y limpieza, con panel administrativo conectado a MySQL mediante XAMPP.
+            </p>
+            <div class="project-tech-list">
+              <span class="tech-chip">PHP</span>
+              <span class="tech-chip">MySQL</span>
+              <span class="tech-chip">JavaScript</span>
+              <span class="tech-chip">XAMPP</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-project-details" onclick="openProjectModal('ecoruta')">
+                <i class="fa-solid fa-circle-info"></i> Ficha Técnica
+              </button>
+              <a href="https://github.com" target="_blank" rel="noopener" class="btn-project-repo" title="Ver Código">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 3: Gestor Académico & Tutorías -->
+        <article class="project-card reveal" data-category="desktop">
+          <div class="project-banner banner-purple">
+            <span class="project-category-badge">Sistema de Gestión</span>
+            <h3 class="project-banner-title">AulaControl — Registro Escolar</h3>
+            <i class="fa-solid fa-graduation-cap project-banner-icon"></i>
+          </div>
+          <div class="project-body">
+            <p class="project-summary">
+              Aplicación estructurada para el registro de alumnos, grupos, asistencias y seguimiento de actividades, aplicando programación orientada a objetos y consultas relacionales.
+            </p>
+            <div class="project-tech-list">
+              <span class="tech-chip">Java</span>
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">MySQL</span>
+              <span class="tech-chip">UML</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-project-details" onclick="openProjectModal('aulacontrol')">
+                <i class="fa-solid fa-circle-info"></i> Ficha Técnica
+              </button>
+              <a href="https://github.com" target="_blank" rel="noopener" class="btn-project-repo" title="Ver Código">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 4: Catálogo & Pedidos Locales -->
+        <article class="project-card reveal" data-category="web mobile">
+          <div class="project-banner banner-amber">
+            <span class="project-category-badge">Comercio Local</span>
+            <h3 class="project-banner-title">MercadoExpress — Pedidos Web</h3>
+            <i class="fa-solid fa-store project-banner-icon"></i>
+          </div>
+          <div class="project-body">
+            <p class="project-summary">
+              Catálogo interactivo con carrito de compras, cálculo automático de totales y registro de pedidos para pequeños comercios locales.
+            </p>
+            <div class="project-tech-list">
+              <span class="tech-chip">HTML5</span>
+              <span class="tech-chip">CSS3</span>
+              <span class="tech-chip">JavaScript</span>
+              <span class="tech-chip">PHP & MySQL</span>
+            </div>
+            <div class="project-actions">
+              <button class="btn-project-details" onclick="openProjectModal('mercadoexpress')">
+                <i class="fa-solid fa-circle-info"></i> Ficha Técnica
+              </button>
+              <a href="https://github.com" target="_blank" rel="noopener" class="btn-project-repo" title="Ver Código">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN FORMACIÓN ACADÉMICA Y CERTIFICACIONES
+       ======================================================================== -->
+  <section id="formacion">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// Trayectoria & Educación</span>
+        <h2 class="section-title">Formación Académica</h2>
+        <p class="section-subtitle">
+          Preparación técnica orientada al desarrollo de software multiplataforma y trabajo colaborativo.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">En Curso</span>
+            <h3 class="timeline-title">T.S.U. en Desarrollo de Software Multiplataforma</h3>
+            <div class="timeline-org">Educación Superior Tecnológica</div>
+            <p class="timeline-desc">
+              Formación en diseño, desarrollo e implementación de aplicaciones web, móviles y de escritorio, modelado de bases de datos MySQL, diagramación UML y metodologías de desarrollo.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="background: var(--accent-secondary);"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">Proyectos Académicos</span>
+            <h3 class="timeline-title">Desarrollo Web con XAMPP, PHP y Bases de Datos</h3>
+            <div class="timeline-org">Prácticas de Ingeniería de Software</div>
+            <p class="timeline-desc">
+              Construcción de sistemas con formularios validados, tablas relacionales normalizadas, gestión de registros y diseño de interfaces responsivas.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot" style="background: var(--accent-tertiary);"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">Diseño & Lógica</span>
+            <h3 class="timeline-title">Programación Orientada a Objetos & Prototipado UI/UX</h3>
+            <div class="timeline-org">Formación Complementaria</div>
+            <p class="timeline-desc">
+              Aplicación de principios de POO en Java y Python, creación de prototipos en Figma y organización de código mediante control de versiones con Git y GitHub.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECCIÓN CONTACTO
+       ======================================================================== -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// Conectemos</span>
+        <h2 class="section-title">¿Tienes un proyecto o vacante?</h2>
+        <p class="section-subtitle">
+          Disponible para estadías profesionales, colaboración en desarrollo web/móvil o proyectos de software.
+        </p>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="reveal">
+          <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.65rem;">Información Directa</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">
+            Copia los datos de contacto con un clic o envía un mensaje directo mediante el formulario.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <div class="contact-label">Correo Electrónico</div>
+                  <div class="contact-value" id="email-text">lizbeth.tino.dev@ejemplo.com</div>
+                </div>
+              </div>
+              <button class="copy-btn" onclick="copyText('lizbeth.tino.dev@ejemplo.com', 'Correo copiado al portapapeles')">
+                <i class="fa-regular fa-copy"></i> Copiar
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-icon-box"><i class="fa-brands fa-github"></i></div>
+                <div>
+                  <div class="contact-label">GitHub</div>
+                  <div class="contact-value">github.com/lizbethtino-dev</div>
+                </div>
+              </div>
+              <a href="https://github.com" target="_blank" rel="noopener" class="copy-btn">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <div class="contact-label">Ubicación</div>
+                  <div class="contact-value">Puebla / Hidalgo, México</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form">
+          <div class="form-group">
+            <label for="sender-name">Nombre o Empresa</label>
+            <input type="text" id="sender-name" class="form-control" placeholder="Ej. Empresa / Equipo de Desarrollo" required>
+          </div>
+          <div class="form-group">
+            <label for="sender-email">Correo de Contacto</label>
+            <input type="email" id="sender-email" class="form-control" placeholder="contacto@empresa.com" required>
+          </div>
+          <div class="form-group">
+            <label for="sender-message">Mensaje</label>
+            <textarea id="sender-message" class="form-control" placeholder="Hola Lizbeth, nos gustaría platicar sobre..." required></textarea>
+          </div>
+          <button type="submit" class="btn-hero-primary" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Enviar Mensaje</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <strong>Lizbeth Tino Arroyo</strong> — T.S.U. en Desarrollo de Software Multiplataforma. Construido con HTML5, CSS3 & JavaScript.</p>
+  </footer>
+
+  <!-- Modal Detalle Técnico de Proyectos -->
+  <div class="modal-overlay" id="project-modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeProjectModal()" aria-label="Cerrar Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="section-tag" id="modal-category">Categoría</span>
+      <h3 id="modal-title" style="font-size: 1.55rem; font-weight: 800; margin-bottom: 0.75rem;">Título del Proyecto</h3>
+      <p id="modal-desc" style="color: var(--text-secondary); font-size: 0.95rem;"></p>
+
+      <h4 class="modal-section-title">Arquitectura & Funcionalidades Clave</h4>
+      <ul class="modal-list" id="modal-features"></ul>
+
+      <h4 class="modal-section-title">Stack Utilizado</h4>
+      <div class="project-tech-list" id="modal-tech" style="margin-top: 0.5rem;"></div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Acción completada</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: ANIMACIONES, INTERACTIVIDAD Y LÓGICA
+       ======================================================================== -->
+  <script>
+    // 1. GESTIÓN DE TEMA OSCURO / CLARO CON LOCALSTORAGE
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function setTheme(theme) {
+      if (theme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        themeIcon.className = 'fa-solid fa-moon';
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+        themeIcon.className = 'fa-solid fa-sun';
+      }
+      localStorage.setItem('cv-theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('cv-theme') || 'dark';
+    setTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+      setTheme(nextTheme);
+    });
+
+    // 2. MENÚ MÓVIL & BARRA DE PROGRESO DE LECTURA
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+
+      const sections = document.querySelectorAll('section');
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute('id');
+        if (scrollTop >= top && scrollTop < top + height) {
+          document.querySelectorAll('.nav-links a').forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + id) a.classList.add('active');
+          });
+        }
+      });
+    });
+
+    // 3. EFECTO DE ESCRITURA AUTOMÁTICA (TYPING EFFECT)
+    const roles = [
+      "Desarrolladora Web (HTML / CSS / JS / PHP)",
+      "Programadora en Java, Python & Kotlin",
+      "Diseño de Bases de Datos MySQL & XAMPP",
+      "Modelado de Sistemas & Interfaces UI/UX"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typing-text');
+
+    function typeLoop() {
+      const currentRole = roles[roleIdx];
+      if (isDeleting) {
+        typingEl.textContent = currentRole.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typingEl.textContent = currentRole.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 35 : 65;
+
+      if (!isDeleting && charIdx === currentRole.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 400;
+      }
+
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 4. ANIMACIÓN SCROLL REVEAL + BARRAS DE PROGRESO
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          const progressBar = entry.target.querySelector('.progress-fill');
+          if (progressBar) {
+            progressBar.style.width = progressBar.getAttribute('data-width');
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 5. FILTRADO DE HABILIDADES & EFECTO SPOTLIGHT 3D TILT
+    const skillFilterBtns = document.querySelectorAll('#skill-filters .filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    skillFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        skillFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        skillCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+            const bar = card.querySelector('.progress-fill');
+            if (bar) bar.style.width = bar.getAttribute('data-width');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    skillCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        const rotateX = ((y - rect.height / 2) / rect.height) * -8;
+        const rotateY = ((x - rect.width / 2) / rect.width) * 8;
+        card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
+      });
+    });
+
+    // 6. FILTRADO DE PROYECTOS
+    const projectFilterBtns = document.querySelectorAll('#project-filters .filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    projectFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        projectFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 7. MODALES DE FICHA TÉCNICA DE PROYECTOS
+    const projectsData = {
+      xicoalert: {
+        category: "Sistema de Alertas & Reportes",
+        title: "XicoAlert — Avisos y Notificaciones Comunitarias",
+        desc: "Proyecto enfocado en centralizar alertas, avisos importantes y reportes ciudadanos en una interfaz clara y rápida de consultar.",
+        features: [
+          "Clasificación de alertas por categoría, prioridad y fecha para facilitar la consulta rápida.",
+          "Formularios con validación de datos para registrar avisos y seguimiento de estado.",
+          "Base de datos relacional en MySQL conectada mediante PHP en entorno XAMPP.",
+          "Diseño responsivo pensado para leerse fácilmente tanto en computadora como en teléfono."
+        ],
+        tech: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "XAMPP"]
+      },
+      ecoruta: {
+        category: "Gestión de Servicios & Rutas",
+        title: "EcoRuta — Organización de Horarios y Reportes",
+        desc: "Aplicación web diseñada para organizar rutas, consultar días de servicio y gestionar incidencias reportadas por usuarios.",
+        features: [
+          "Consulta filtrable de zonas, horarios y estado de atención de reportes.",
+          "Panel administrativo CRUD para dar de alta, editar o actualizar registros en MySQL.",
+          "Interfaz limpia con indicadores visuales para distinguir estados pendientes y atendidos."
+        ],
+        tech: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "XAMPP"]
+      },
+      aulacontrol: {
+        category: "Sistema Académico & POO",
+        title: "AulaControl — Registro y Seguimiento Escolar",
+        desc: "Sistema desarrollado bajo principios de Programación Orientada a Objetos para administrar estudiantes, materias, asistencias y calificaciones.",
+        features: [
+          "Modelado de entidades y relaciones mediante diagramas UML y base de datos normalizada.",
+          "Módulos de registro, consulta y generación de reportes básicos de asistencia.",
+          "Código modular organizado por clases y responsabilidades."
+        ],
+        tech: ["Java", "Python", "MySQL", "UML", "POO"]
+      },
+      mercadoexpress: {
+        category: "Aplicación Web Comercial",
+        title: "MercadoExpress — Catálogo y Registro de Pedidos",
+        desc: "Plataforma web de catálogo de productos con carrito interactivo, cálculo automático de importes y guardado de órdenes.",
+        features: [
+          "Actualización en tiempo real de cantidades, subtotales y total a pagar con JavaScript.",
+          "Búsqueda y filtrado de productos por categoría para agilizar la experiencia del usuario.",
+          "Registro de pedidos y detalle de compra almacenado en base de datos."
+        ],
+        tech: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "Figma"]
+      }
+    };
+
+    function openProjectModal(key) {
+      const data = projectsData[key];
+      if (!data) return;
+
+      document.getElementById('modal-category').textContent = data.category;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+
+      const featuresList = document.getElementById('modal-features');
+      featuresList.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+
+      const techContainer = document.getElementById('modal-tech');
+      techContainer.innerHTML = data.tech.map(t => `<span class="tech-chip">${t}</span>`).join('');
+
+      document.getElementById('project-modal').classList.add('open');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    }
+
+    // 8. UTILIDADES: COPIAR TEXTO, FORMULARIO & TOAST
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function copyText(text, successMsg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg);
+      });
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value;
+      showToast(`¡Gracias ${name}! Tu mensaje está listo para enviarse.`);
+      e.target.reset();
+    });
+
+    // 9. FONDO INTERACTIVO DE RED NEURONAL / PARTÍCULAS EN CANVAS
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particlesArray = [];
+    const mouse = { x: null, y: null, radius: 130 };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = document.querySelector('.hero-section').offsetHeight;
+    }
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    class Particle {
+      constructor(x, y, dx, dy, size) {
+        this.x = x;
+        this.y = y;
+        this.dx = dx;
+        this.dy = dy;
+        this.size = size;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+        ctx.fillStyle = htmlEl.classList.contains('dark') ? 'rgba(96, 165, 250, 0.55)' : 'rgba(37, 99, 235, 0.45)';
+        ctx.fill();
+      }
+      update() {
+        if (this.x > canvas.width || this.x < 0) this.dx = -this.dx;
+        if (this.y > canvas.height || this.y < 0) this.dy = -this.dy;
+
+        if (mouse.x && mouse.y) {
+          const distX = mouse.x - this.x;
+          const distY = mouse.y - this.y;
+          const distance = Math.sqrt(distX * distX + distY * distY);
+          if (distance < mouse.radius) {
+            this.x -= distX * 0.015;
+            this.y -= distY * 0.015;
+          }
+        }
+
+        this.x += this.dx;
+        this.y += this.dy;
+        this.draw();
+      }
+    }
+
+    function initParticles() {
+      particlesArray = [];
+      const numberOfParticles = Math.min(75, Math.floor((canvas.width * canvas.height) / 14000));
+      for (let i = 0; i < numberOfParticles; i++) {
+        const size = Math.random() * 2 + 1.2;
+        const x = Math.random() * (canvas.width - size * 2) + size;
+        const y = Math.random() * (canvas.height - size * 2) + size;
+        const dx = (Math.random() - 0.5) * 0.7;
+        const dy = (Math.random() - 0.5) * 0.7;
+        particlesArray.push(new Particle(x, y, dx, dy, size));
+      }
+    }
+
+    function connectParticles() {
+      const isDark = htmlEl.classList.contains('dark');
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a; b < particlesArray.length; b++) {
+          const dx = particlesArray[a].x - particlesArray[b].x;
+          const dy = particlesArray[a].y - particlesArray[b].y;
+          const distance = dx * dx + dy * dy;
+          if (distance < 15000) {
+            const opacity = 1 - distance / 15000;
+            ctx.strokeStyle = isDark
+              ? `rgba(59, 130, 246, ${opacity * 0.25})`
+              : `rgba(37, 99, 235, ${opacity * 0.2})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      requestAnimationFrame(animateParticles);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => p.update());
+      connectParticles();
+    }
+
+    resizeCanvas();
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
